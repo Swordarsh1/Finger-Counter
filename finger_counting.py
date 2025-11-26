@@ -3,12 +3,14 @@ import mediapipe as mp
 import hand_gestures_module as hgm
 import math
 
+img0 = cv2.imread("0f.png")
 img1 = cv2.imread("1f.png")
 img2 = cv2.imread("2f.png")
 img3 = cv2.imread("3f.png")
 img4 = cv2.imread("4f.png")
 img5 = cv2.imread("5f.png")
 
+img0 = cv2.resize(img0, (250, 250))
 img1 = cv2.resize(img1, (250, 250))
 img2 = cv2.resize(img2, (250, 250))
 img3 = cv2.resize(img3, (250, 250))
@@ -30,7 +32,7 @@ while True:
     if not ret:
         break
 
-    img, handnum = gestures.findHands(frame)
+    img, handnum = gestures.findHands(frame , True)
     xshape, yshape, z = img.shape
 
 
@@ -77,6 +79,9 @@ while True:
         elif dist8 > 500:
             place_image(img, img1)
             cv2.putText(img, "1 FINGER", (10, 400), cv2.FONT_HERSHEY_SIMPLEX, 3, (0,255,255), 5)
+        else :
+            place_image(img, img0)
+            cv2.putText(img, "0 FINGER", (10, 400), cv2.FONT_HERSHEY_SIMPLEX, 3, (0,255,255), 5)
 
     cv2.imshow("Finger counter", img)
 
